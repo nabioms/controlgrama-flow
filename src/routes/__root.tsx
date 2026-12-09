@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -130,13 +131,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthGate><StoreProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      {pathname === "/folha" ? (
         <Outlet />
-      </StoreProvider></AuthGate>
+      ) : (
+        <AuthGate>
+          <StoreProvider>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </StoreProvider>
+        </AuthGate>
+      )}
     </QueryClientProvider>
   );
 }
