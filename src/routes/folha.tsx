@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/folha")({
@@ -106,7 +106,7 @@ function PublicPayrollPage() {
   const allowanceTotal = monthAllowances.reduce((sum, row) => sum + Number(row.amount || 0), 0);
   const workedDays = workedRows.reduce((sum, row) => sum + Number(row.work_fraction ?? 1), 0);
 
-  async function searchPayroll(event: React.FormEvent<HTMLFormElement>) {
+  async function searchPayroll(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     setData(null);
